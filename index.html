@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yugendiran - Portfolio</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="Image.jpg" />
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+    <style>
+        /* Custom scroll behavior */
+        html { scroll-behavior: smooth; }
+        
+        /* Font: Inter (loaded by default in this environment) */
+
+        /* Light mode overrides */
+        body.light-mode { background: #f8fafc !important; color: #0f172a !important; }
+        body.light-mode .bg-dark-bg { background: #ffffff !important; }
+        body.light-mode .bg-card-bg { background: #f1f5f9 !important; }
+        body.light-mode .header-blur { background: rgba(255,255,255,0.9) !important; color: #0f172a !important; border-bottom: 1px solid #e2e8f0; }
+        body.light-mode .text-white { color: #0f172a !important; }
+        body.light-mode .text-gray-300 { color: #475569 !important; }
+        body.light-mode .text-gray-400 { color: #64748b !important; }
+        body.light-mode .card { border: 1px solid #e2e8f0 !important; }
+        body.light-mode .border-gray-700,
+        body.light-mode .border-gray-800 { border-color: #e2e8f0 !important; }
+        body.light-mode .text-primary { color: #ff004f !important; }
+        body.light-mode .bg-gray-800,
+        body.light-mode .bg-gray-900 { background: #e2e8f0 !important; }
+        body.light-mode .bg-primary\/10 { background-color: rgba(255, 0, 79, 0.1) !important; }
+        body.light-mode .mobile-nav-link { color: #0f172a !important; }
+        body.light-mode .mobile-nav-link:hover { background-color: #ffe4e4; }
+        body.light-mode .bg-green-600\/20 { background-color: rgba(22, 163, 74, 0.1) !important; }
+        body.light-mode .bg-yellow-600\/20 { background-color: rgba(202, 138, 4, 0.1) !important; }
+        body.light-mode .text-yellow-500 { color: #ca8a04 !important; }
+
+        /* Reusable styles */
+        .header-blur { backdrop-filter: blur(10px); }
+        .active-link { color: #ff004f !important; font-weight: 700; }
+        .skill-bar { height: 12px; border-radius: 9999px; overflow: hidden; background: #1f2937; }
+        body.light-mode .skill-bar { background: #e2e8f0 !important; }
+        .skill-bar-fill { height: 100%; border-radius: 9999px; background: linear-gradient(90deg, #ff004f, #ff7a8a); width: 0%; transition: width 1s ease; }
+        .card-hover { transition: transform .3s ease, box-shadow .3s ease; }
+        .card-hover:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 20px 40px rgba(255,0,79,0.2); }
+        
+        /* Animation styles */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .animate-slide-up {
+            animation: slideUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        .animate-pulse-slow {
+            animation: pulseSlow 3s ease-in-out infinite;
+        }
+    </style>
+    <script>
+        // Tailwind Configuration for custom colors and font
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#ff004f', /* Your vibrant accent color */
+                        'dark-bg': '#0f0f0f', /* Main background (Dark Mode) */
+                        'card-bg': '#1a1a1a', /* Card background (Dark Mode) */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark-bg text-white font-sans antialiased transition-colors duration-300">
+
+    <!-- Header (Fixed Navigation) -->
+    <header class="header-blur fixed top-0 left-0 right-0 z-50 flex justify-between items-center py-4 px-4 md:px-12 bg-black bg-opacity-80 shadow-xl">
+        <div class="text-xl md:text-2xl font-extrabold tracking-wider">YUGENDIRAN</div>
+        <nav class="hidden md:flex space-x-6">
+            <a href="#home" class="nav-link text-lg hover:text-primary transition duration-300">Home</a>
+            <a href="#about" class="nav-link text-lg hover:text-primary transition duration-300">About</a>
+            <a href="#skills" class="nav-link text-lg hover:text-primary transition duration-300">Skills</a>
+            <a href="#academics" class="nav-link text-lg hover:text-primary transition duration-300">Academics</a>
+            <a href="#projects" class="nav-link text-lg hover:text-primary transition duration-300">Projects</a>
+            <a href="#contact" class="nav-link text-lg hover:text-primary transition duration-300">Contact</a>
+        </nav>
+        <div class="flex items-center space-x-3">
+            <!-- Theme Toggle Button -->
+            <button id="themeToggle" class="px-3 py-2 rounded-full border border-gray-700 hover:border-primary text-sm transition">🌙</button>
+            <button id="mobileMenuBtn" class="md:hidden text-2xl text-primary">&#9776;</button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed top-0 left-0 right-0 bottom-0 bg-black bg-opacity-95 z-40 hidden md:hidden">
+        <div class="flex flex-col items-center justify-center h-full space-y-8">
+            <a href="#home" class="mobile-nav-link text-2xl text-white hover:text-primary transition duration-300">Home</a>
+            <a href="#about" class="mobile-nav-link text-2xl text-white hover:text-primary transition duration-300">About</a>
+            <a href="#skills" class="mobile-nav-link text-2xl text-white hover:text-primary transition duration-300">Skills</a>
+            <a href="#academics" class="mobile-nav-link text-2xl text-white hover:text-primary transition duration-300">Academics</a>
+            <a href="#projects" class="mobile-nav-link text-2xl text-white hover:text-primary transition duration-300">Projects</a>
+            <a href="#contact" class="mobile-nav-link text-2xl text-white hover:text-primary transition duration-300">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-20 pb-12 md:pt-28 lg:pt-32">
+        <div class="max-w-6xl mx-auto px-4 md:px-8 flex flex-col lg:flex-row items-center gap-6 md:gap-10">
+            <div class="w-full lg:w-1/2">
+                <div class="relative w-full max-w-md mx-auto aspect-square overflow-hidden rounded-2xl shadow-2xl border-4 border-primary/50">
+                    <!-- Placeholder image URL - Replace "Image.jpg" -->
+                    <img src="https://placehold.co/500x500/1a1a1a/ff004f?text=Yugendiran" alt="Profile" class="w-full h-full object-cover scale-105" onerror="this.src='https://placehold.co/500x500/1a1a1a/ff004f?text=Yugendiran+S';">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary/30 via-transparent to-black/50"></div>
+                </div>
+            </div>
+            <div class="w-full lg:w-1/2 space-y-6 text-center lg:text-left">
+                <h1 class="text-4xl md:text-5xl font-black leading-tight animate-fade-in" style="animation-delay: 0.1s;">Yugendiran S</h1>
+                <p class="text-lg text-primary font-semibold animate-fade-in" style="animation-delay: 0.3s;">B.Tech Information Technology | Full-Stack Developer (Java | Spring Boot | React)</p>
+                <p class="text-lg text-gray-300 leading-relaxed animate-fade-in" style="animation-delay: 0.5s;">Hi, I'm Yugendiran, a Pre-Final year B.Tech Information Technology student with a strong interest in software and web development. I build scalable applications using Java, Spring Boot, React, and modern web technologies, and I enjoy turning ideas into real-world solutions.</p>
+                
+                <!-- Tech Stack Icons -->
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4 py-4 animate-fade-in" style="animation-delay: 0.7s;">
+                    <div class="group relative">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" class="w-10 h-10 hover:scale-110 transition duration-300">
+                        <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition whitespace-nowrap bg-dark-bg p-1 rounded">Java</span>
+                    </div>
+                    <div class="group relative">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot" class="w-10 h-10 hover:scale-110 transition duration-300">
+                        <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition whitespace-nowrap bg-dark-bg p-1 rounded">Spring Boot</span>
+                    </div>
+                    <div class="group relative">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="w-10 h-10 hover:scale-110 transition duration-300">
+                        <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition whitespace-nowrap bg-dark-bg p-1 rounded">React</span>
+                    </div>
+                    <div class="group relative">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" class="w-10 h-10 hover:scale-110 transition duration-300">
+                        <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition whitespace-nowrap bg-dark-bg p-1 rounded">Node.js</span>
+                    </div>
+                    <div class="group relative">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" class="w-10 h-10 hover:scale-110 transition duration-300">
+                        <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition whitespace-nowrap bg-dark-bg p-1 rounded">MySQL</span>
+                    </div>
+                    <div class="group relative">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" class="w-10 h-10 hover:scale-110 transition duration-300">
+                        <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition whitespace-nowrap bg-dark-bg p-1 rounded">MongoDB</span>
+                    </div>
+                    <div class="group relative">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="w-10 h-10 hover:scale-110 transition duration-300">
+                        <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition whitespace-nowrap bg-dark-bg p-1 rounded">Git</span>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-2">
+                    <button class="bg-primary text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:bg-red-600 transition duration-300 transform hover:scale-105"
+                        onclick="downloadCV()">Download CV</button>
+                    <button class="border border-primary text-primary font-semibold py-3 px-6 rounded-full hover:bg-primary hover:text-white transition duration-300 transform hover:scale-105"
+                        onclick="document.querySelector('#projects').scrollIntoView({behavior:'smooth'});">View Projects</button>
+                </div>
+                
+                <p class="text-base text-gray-300 font-semibold pt-2 border-t border-gray-700 mt-4">
+                    💼 Actively seeking internships and entry-level developer roles
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 px-4 md:px-8 bg-card-bg">
+        <h2 class="text-4xl font-bold mb-10 text-center text-primary">About Me</h2>
+        <div class="max-w-3xl mx-auto p-6 bg-dark-bg rounded-xl shadow-2xl animate-slide-up">
+            <p class="text-xl text-center text-gray-300 mb-6">Hello! I'm <strong>Yugendiran</strong>, a dedicated IT student and Java Full Stack Developer trainee at <span class="text-primary font-semibold">QSpiders, Velachery</span>.</p>
+            <p class="text-lg text-gray-300 mb-6">Skilled in Java, SQL, Node.js, Express.js, and modern web technologies. Strong in problem-solving, quick learning, and building efficient applications. Seeking an internship to apply full-stack skills, contribute to real projects, and gain real-time industry exposure.</p>
+            <p class="text-lg text-gray-300 mt-4 text-center italic">🎯 Open to internship opportunities and eager to contribute to real-world projects!</p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 px-4 md:px-8">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl font-bold mb-10 text-center text-primary">Technical Skills</h2>
+            
+            <!-- Technical Expertise -->
+            <div class="mb-10 bg-card-bg p-6 rounded-xl shadow-xl border border-gray-800 animate-slide-up" style="animation-delay: 0.1s;">
+                <h3 class="text-2xl font-bold text-primary mb-6 text-center">Technical Expertise</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                            <span class="text-primary">⚙️</span> Backend Development
+                        </h4>
+                        <p class="text-gray-300">Java, Node.js, Express.js, Spring Boot, REST APIs</p>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                            <span class="text-primary">🎨</span> Frontend Development
+                        </h4>
+                        <p class="text-gray-300">React.js, HTML5, CSS3, JavaScript, Tailwind CSS</p>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                            <span class="text-primary">🗄️</span> Database Management
+                        </h4>
+                        <p class="text-gray-300">SQL, MySQL, MongoDB</p>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                            <span class="text-primary">🛠️</span> Tools & Skills
+                        </h4>
+                        <p class="text-gray-300">Git, Problem-solving, Quick Learning, Efficient Development</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Skill Progress Bars -->
+            <h3 class="text-2xl font-bold text-white mb-6 text-center animate-slide-up" style="animation-delay: 0.2s;">Proficiency Levels</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-card-bg p-6 rounded-xl shadow-xl border border-gray-800 card-hover animate-slide-up" style="animation-delay: 0.3s;">
+                    <div class="flex justify-between mb-2 text-lg font-semibold">Java & Spring Boot <span>95%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" data-skill="95"></div></div>
+                </div>
+                <div class="bg-card-bg p-6 rounded-xl shadow-xl border border-gray-800 card-hover animate-slide-up" style="animation-delay: 0.4s;">
+                    <div class="flex justify-between mb-2 text-lg font-semibold">React.js & Frontend <span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" data-skill="90"></div></div>
+                </div>
+                <div class="bg-card-bg p-6 rounded-xl shadow-xl border border-gray-800 card-hover animate-slide-up" style="animation-delay: 0.5s;">
+                    <div class="flex justify-between mb-2 text-lg font-semibold">SQL & Database Design <span>88%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" data-skill="88"></div></div>
+                </div>
+                <div class="bg-card-bg p-6 rounded-xl shadow-xl border border-gray-800 card-hover animate-slide-up" style="animation-delay: 0.6s;">
+                    <div class="flex justify-between mb-2 text-lg font-semibold">Git & Version Control <span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill" data-skill="90"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academics Section (Combined Experience and Education) -->
+    <section id="academics" class="py-16 px-4 md:px-8 bg-card-bg">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl font-bold mb-10 text-center text-primary animate-fade-in">Academics</h2>
+            
+            <div class="space-y-6">
+                <!-- Education Item 1 -->
+                <div class="bg-dark-bg p-8 rounded-xl shadow-xl border-2 border-gray-800 hover:border-primary transition-all duration-500 transform hover:scale-105 hover:shadow-2xl animate-slide-up" style="animation-delay: 0.1s;">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="text-4xl">🎓</span>
+                                <h3 class="text-2xl font-bold text-primary animate-pulse-slow">Bachelor of Technology in Information Technology</h3>
+                            </div>
+                            <div class="ml-12 space-y-2">
+                                <p class="text-lg text-gray-300 font-semibold">Currently in 3rd Year</p>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xl">🏛️</span>
+                                    <p class="text-lg text-white font-bold tracking-wide">JEPPIAAR ENGINEERING COLLEGE</p>
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-400">
+                                    <span class="text-sm">📍</span>
+                                    <p class="text-sm">Anna University Affiliated</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-primary/10 px-4 py-2 rounded-lg border border-primary/30">
+                            <span class="text-primary font-bold text-lg">2023 - 2027</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Focus & Experience -->
+                <div class="bg-dark-bg p-8 rounded-xl shadow-xl border-2 border-gray-800 hover:border-primary transition-all duration-500 transform hover:scale-105 hover:shadow-2xl animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="text-3xl">💼</span>
+                        <h3 class="text-2xl font-bold text-primary">Building Experience Through Learning & Projects</h3>
+                    </div>
+                    <p class="text-lg text-gray-300 mb-6 text-center">As a 3rd year B.Tech Information Technology student, I'm focusing on developing strong technical skills through coursework, personal projects, and hands-on learning.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-card-bg p-6 rounded-lg border border-gray-700 hover:border-primary transition duration-300">
+                            <h4 class="text-xl font-semibold text-primary mb-3 flex items-center gap-2">
+                                <span>📖</span> Academic Focus
+                            </h4>
+                            <ul class="text-gray-300 space-y-2">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-primary mt-1">•</span>
+                                    <span>Data Structures & Algorithms</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-primary mt-1">•</span>
+                                    <span>Database Management Systems</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-primary mt-1">•</span>
+                                    <span>Web Technologies</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-primary mt-1">•</span>
+                                    <span>Software Engineering</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-card-bg p-6 rounded-lg border border-gray-700 hover:border-primary transition duration-300">
+                            <h4 class="text-xl font-semibold text-primary mb-3 flex items-center gap-2">
+                                <span>💻</span> Project Experience
+                            </h4>
+                            <ul class="text-gray-300 space-y-2">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-primary mt-1">•</span>
+                                    <span>Full-stack web applications</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-primary mt-1">•</span>
+                                    <span>RESTful API development</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-primary mt-1">•</span>
+                                    <span>Database design & optimization</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-primary mt-1">•</span>
+                                    <span>Version control with Git</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mt-8 text-center italic font-semibold">
+                        💼 Open to internship opportunities and collaborative projects
+                    </p>
+                </div>
+
+                <!-- Relevant Coursework -->
+                <div class="bg-dark-bg p-8 rounded-xl shadow-xl border-2 border-gray-800 hover:border-primary transition-all duration-500 transform hover:scale-105 hover:shadow-2xl animate-slide-up" style="animation-delay: 0.3s;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="text-3xl">📚</span>
+                        <h3 class="text-2xl font-bold text-primary">Relevant Coursework</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3 p-3 bg-card-bg rounded-lg hover:bg-gray-800 transition duration-300">
+                            <span class="text-primary text-xl">▸</span>
+                            <span class="text-gray-300">Data Structures and Algorithms</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-card-bg rounded-lg hover:bg-gray-800 transition duration-300">
+                            <span class="text-primary text-xl">▸</span>
+                            <span class="text-gray-300">Database Management Systems</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-card-bg rounded-lg hover:bg-gray-800 transition duration-300">
+                            <span class="text-primary text-xl">▸</span>
+                            <span class="text-gray-300">Object-Oriented Programming with Java</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-card-bg rounded-lg hover:bg-gray-800 transition duration-300">
+                            <span class="text-primary text-xl">▸</span>
+                            <span class="text-gray-300">Web Technologies and Development</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-card-bg rounded-lg hover:bg-gray-800 transition duration-300">
+                            <span class="text-primary text-xl">▸</span>
+                            <span class="text-gray-300">Software Engineering Principles</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-card-bg rounded-lg hover:bg-gray-800 transition duration-300">
+                            <span class="text-primary text-xl">▸</span>
+                            <span class="text-gray-300">Computer Networks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 px-4 md:px-8 bg-card-bg">
+        <h2 class="text-4xl font-bold mb-10 text-center text-primary">Projects</h2>
+        <div class="projects grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <!-- Hospital Resource Management -->
+            <div class="card bg-dark-bg p-6 rounded-xl shadow-lg border border-gray-800 card-hover cursor-pointer text-center text-xl font-medium transition duration-300"
+                onclick="showIdeathonOutput()">
+                <div class="text-5xl mb-4">🏥</div>
+                <h3 class="text-2xl font-bold mb-2 text-white">Hospital Resource Management</h3>
+                <p class="text-gray-400 mb-4 text-sm">Full-stack hospital management system with resource tracking and patient management</p>
+                <div class="flex flex-wrap justify-center gap-2 mb-4">
+                    <span class="px-3 py-1 bg-primary/20 text-primary text-xs rounded-full">Java</span>
+                    <span class="px-3 py-1 bg-primary/20 text-primary text-xs rounded-full">Spring Boot</span>
+                    <span class="px-3 py-1 bg-primary/20 text-primary text-xs rounded-full">React</span>
+                    <span class="px-3 py-1 bg-primary/20 text-primary text-xs rounded-full">MySQL</span>
+                </div>
+                <div class="flex items-center justify-center gap-2 mb-3">
+                    <span class="px-3 py-1 bg-green-600/20 text-green-500 text-xs rounded-full font-semibold">✓ Completed</span>
+                </div>
+                <span class="text-primary font-semibold">View Details →</span>
+            </div>
+            
+            <!-- College Transportation -->
+            <div class="card bg-dark-bg p-6 rounded-xl shadow-lg border border-gray-800 card-hover text-center text-xl font-medium transition duration-300 relative">
+                <div class="absolute top-4 right-4">
+                    <span class="px-3 py-1 bg-yellow-600/20 text-yellow-500 text-xs rounded-full font-semibold">⚡ On Going</span>
+                </div>
+                <div class="text-5xl mb-4">🚌</div>
+                <h3 class="text-2xl font-bold mb-2 text-white">College Transportation</h3>
+                <p class="text-gray-400 mb-4 text-sm">Smart transportation management system for college bus tracking and route optimization</p>
+                <div class="flex flex-wrap justify-center gap-2 mb-4">
+                    <span class="px-3 py-1 bg-primary/20 text-primary text-xs rounded-full">Node.js</span>
+                    <span class="px-3 py-1 bg-primary/20 text-primary text-xs rounded-full">Express.js</span>
+                    <span class="px-3 py-1 bg-primary/20 text-primary text-xs rounded-full">React</span>
+                    <span class="px-3 py-1 bg-primary/20 text-primary text-xs rounded-full">MongoDB</span>
+                </div>
+                <div class="w-full bg-gray-700 rounded-full h-2 mb-3">
+                    <div class="bg-yellow-500 h-2 rounded-full" style="width: 65%"></div>
+                </div>
+                <span class="text-gray-500 font-semibold">In Development</span>
+            </div>
+            
+            <!-- Waste Management -->
+            <div class="card bg-dark-bg p-6 rounded-xl shadow-lg border border-gray-800 card-hover text-center text-xl font-medium transition duration-300 relative">
+                <div class="absolute top-4 right-4">
+                    <span class="px-3 py-1 bg-yellow-600/20 text-yellow-500 text-xs rounded-full font-semibold">⚡ On Going</span>
+                </div>
+                <div class="text-5xl mb-4">♻️</div>
+                <h3 class="text-2xl font-bold mb-2 text-white">Waste Management</h3>
+                <p class="text-gray-400 mb-4 text-sm">Smart waste management system for efficient waste collection and disposal tracking</p>
+                <div class="flex flex-wrap justify-center gap-2 mb-4">
+                    <span class="px-3 py-1 bg-primary/20 text-primary text-xs rounded-full">Java</span>
+                    <span class="px-3 py-1 bg-primary/20 text-primary text-xs rounded-full">Spring Boot</span>
+                    <span class="px-3 py-1 bg-primary/20 text-primary text-xs rounded-full">React</span>
+                    <span class="px-3 py-1 bg-primary/20 text-primary text-xs rounded-full">PostgreSQL</span>
+                </div>
+                <div class="w-full bg-gray-700 rounded-full h-2 mb-3">
+                    <div class="bg-yellow-500 h-2 rounded-full" style="width: 45%"></div>
+                </div>
+                <span class="text-gray-500 font-semibold">In Development</span>
+            </div>
+        </div>
+        
+        <!-- Ideathon Output Display -->
+        <div id="ideathonOutput" class="hidden mt-12 max-w-6xl mx-auto bg-dark-bg p-8 rounded-xl shadow-2xl border border-gray-800">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-3xl font-bold text-primary">Hospital Management - Ideathon Project</h3>
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleView('screenshot')" id="screenshotBtn" class="px-4 py-2 bg-primary/20 text-primary rounded-lg hover:bg-primary hover:text-white transition">Screenshot</button>
+                    <button onclick="toggleView('live')" id="liveBtn" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-red-600 transition">Live Demo</button>
+                    <button onclick="closeIdeathonOutput()" class="text-gray-400 hover:text-primary transition text-4xl leading-none">&times;</button>
+                </div>
+            </div>
+            
+            <!-- Screenshot View -->
+            <div id="screenshotView" class="w-full bg-gray-900 rounded-lg overflow-hidden border border-gray-700">
+                <!-- Placeholder for the project screenshot, replace "Ideathon ouput" with an actual URL if available -->
+                <img src="https://placehold.co/1200x600/27272a/fff?text=HOSPITAL+MANAGEMENT+SYSTEM+SCREENSHOT" alt="Ideathon Output" class="w-full object-cover">
+            </div>
+            
+            <!-- Live Demo View -->
+            <div id="liveView" class="hidden w-full bg-gray-900 rounded-lg overflow-hidden border border-gray-700">
+                <div class="bg-gray-800 p-3 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-gray-400 text-sm">Live Demo</span>
+                        <span id="connectionStatus" class="px-2 py-1 bg-green-500 text-white text-xs rounded">Idle</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleFullscreen()" class="text-gray-400 hover:text-primary text-sm">⛶ Fullscreen</button>
+                        <button onclick="document.getElementById('liveFrame').contentWindow.location.reload()" class="text-gray-400 hover:text-primary text-sm">🔄 Reload</button>
+                    </div>
+                </div>
+                <div id="iframeLoader" class="hidden flex flex-col items-center justify-center h-[600px] bg-gray-900 p-8 text-center">
+                    <div class="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary mb-4"></div>
+                    <p class="text-gray-400">Loading Hospital Management System...</p>
+                </div>
+                <!-- Note: The liveFrame src is set in JavaScript when 'Live Demo' is clicked -->
+                <iframe id="liveFrame" src="" class="w-full h-[600px] bg-white hidden" onload="handleIframeLoad()" onerror="handleIframeError()"></iframe>
+            </div>
+            
+            <div class="mt-6 text-gray-300">
+                <h4 class="text-xl font-bold mb-3 text-primary">Project Overview</h4>
+                <p class="mb-4">This Hospital Management system was developed as part of an Ideathon competition, showcasing innovative features and modern design principles.</p>
+                <h4 class="text-xl font-bold mb-3 text-primary">Key Features</h4>
+                <ul class="list-disc list-inside space-y-2">
+                    <li>Full-stack implementation with Java Spring Boot backend</li>
+                    <li>React.js frontend with responsive design</li>
+                    <li>Patient registration and management system</li>
+                    <li>Appointment scheduling and tracking</li>
+                    <li>Doctor and staff management</li>
+                    <li>Medical records and prescription management</li>
+                </ul>
+                <h4 class="text-xl font-bold mb-3 mt-6 text-primary">Technologies Used</h4>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">Java</span>
+                    <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">Spring Boot</span>
+                    <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">React.js</span>
+                    <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">MySQL</span>
+                    <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">REST API</span>
+                    <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">Tailwind CSS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 px-4 md:px-8">
+        <h2 class="text-4xl font-bold mb-8 text-center text-primary">Get In Touch</h2>
+        <div class="max-w-4xl mx-auto">
+            <p class="text-xl text-center text-gray-300 mb-10">I'm always open to new opportunities and collaborations. Choose your preferred way to reach out!</p>
+            
+            <!-- Contact Options Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/919080872386" target="_blank" class="group bg-card-bg p-6 rounded-xl shadow-xl border border-gray-800 hover:border-green-600 transition duration-300 transform hover:scale-105 card-hover">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-green-600 p-4 rounded-full group-hover:bg-green-700 transition">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-1">WhatsApp</h3>
+                            <p class="text-gray-400 text-sm">Chat directly with me</p>
+                            <p class="text-green-600 font-semibold mt-1">Click to start chat →</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/yugendiran__46/" target="_blank" rel="noopener noreferrer" class="group bg-card-bg p-6 rounded-xl shadow-xl border border-gray-800 hover:border-pink-600 transition duration-300 transform hover:scale-105 card-hover">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500 p-4 rounded-full group-hover:from-purple-700 group-hover:via-pink-700 group-hover:to-orange-600 transition">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM12 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-1">Instagram</h3>
+                            <p class="text-gray-400 text-sm">Follow & DM me</p>
+                            <p class="text-pink-600 font-semibold mt-1">Visit my profile →</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/yugendiran-senthilkumar" target="_blank" rel="noopener noreferrer" class="group bg-card-bg p-6 rounded-xl shadow-xl border border-gray-800 hover:border-blue-600 transition duration-300 transform hover:scale-105 card-hover">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-blue-600 p-4 rounded-full group-hover:bg-blue-700 transition">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-1">LinkedIn</h3>
+                            <p class="text-gray-400 text-sm">Connect professionally</p>
+                            <p class="text-blue-600 font-semibold mt-1">View Profile</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:yugendiranyugi46@gmail.com" class="group bg-card-bg p-6 rounded-xl shadow-xl border border-gray-800 hover:border-primary transition duration-300 transform hover:scale-105 card-hover">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-primary p-4 rounded-full group-hover:bg-red-600 transition">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-1">Email</h3>
+                            <p class="text-gray-400 text-sm">Send me an email</p>
+                            <p class="text-primary font-semibold mt-1">Open Email Client →</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Optional Contact Form (Hidden by default) -->
+            <form id="contactForm" class="bg-card-bg p-8 rounded-xl shadow-2xl hidden">
+                <h3 class="text-2xl font-bold text-primary mb-6 text-center">Send Me A Message</h3>
+                <div class="mb-6">
+                    <label for="name" class="block text-lg font-semibold mb-2 text-gray-300">Name</label>
+                    <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:border-primary focus:outline-none transition duration-300" placeholder="Your Name">
+                </div>
+                <div class="mb-6">
+                    <label for="email" class="block text-lg font-semibold mb-2 text-gray-300">Email</label>
+                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:border-primary focus:outline-none transition duration-300" placeholder="Your Email">
+                </div>
+                <div class="mb-6">
+                    <label for="message" class="block text-lg font-semibold mb-2 text-gray-300">Message</label>
+                    <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:border-primary focus:outline-none transition duration-300" placeholder="Your Message"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-primary text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-red-600 transition duration-300 transform hover:scale-105">
+                    Send Message
+                </button>
+                <p id="formMessage" class="text-center mt-4 text-gray-300"></p>
+            </form>
+        </div>
+    </section>
+    
+    
+    
+
+    <!-- Scroll Navigation Buttons -->
+    <div id="scrollButtons" class="fixed right-4 bottom-4 md:right-6 md:bottom-6 flex flex-col gap-2 md:gap-3 z-50 opacity-0 transition-opacity duration-300">
+        <!-- Scroll to Top Button -->
+        <button id="scrollTopBtn" class="bg-primary hover:bg-red-600 text-white p-3 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110 active:scale-95" onclick="scrollToTop()" title="Scroll to Top">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+            </svg>
+        </button>
+        
+        <!-- Scroll to Bottom Button -->
+        <button id="scrollBottomBtn" class="bg-primary hover:bg-red-600 text-white p-3 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110 active:scale-95" onclick="scrollToBottom()" title="Scroll to Bottom">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // ------------------ GLOBAL UTILITY FUNCTIONS (Hoisted for inline event handlers like onclick/onload) ------------------
+
+        // Programmatic CV download
+        function downloadCV() {
+            const fileUrl = './Yugendiran_Java_FullStack_Resume.pdf'; // ensure this file is deployed at this path
+            const link = document.createElement('a');
+            link.href = fileUrl;
+            link.download = 'Yugendiran_Java_FullStack_Resume.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Function to hide project details
+        function closeIdeathonOutput() {
+            document.getElementById('ideathonOutput').classList.add('hidden');
+            // Scroll smoothly back to the projects section
+            document.getElementById('projects').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Function to show Ideathon output (Hospital Management Project)
+        function showIdeathonOutput() {
+            const ideathonOutput = document.getElementById('ideathonOutput');
+            
+            ideathonOutput.classList.remove('hidden');
+            
+            // Default to screenshot view initially
+            toggleView('screenshot');
+            
+            // Scroll smoothly to the output
+            setTimeout(() => {
+                ideathonOutput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        // Function to toggle between screenshot and live demo
+        function toggleView(view) {
+            const screenshotView = document.getElementById('screenshotView');
+            const liveView = document.getElementById('liveView');
+            const liveFrame = document.getElementById('liveFrame');
+            const screenshotBtn = document.getElementById('screenshotBtn');
+            const liveBtn = document.getElementById('liveBtn');
+            const iframeLoader = document.getElementById('iframeLoader');
+            
+            if (view === 'screenshot') {
+                screenshotView.classList.remove('hidden');
+                liveView.classList.add('hidden');
+                
+                // Toggle button styles
+                screenshotBtn.classList.add('bg-primary', 'text-white', 'hover:bg-red-600');
+                screenshotBtn.classList.remove('bg-primary/20', 'text-primary');
+                liveBtn.classList.add('bg-primary/20', 'text-primary', 'hover:bg-primary', 'hover:text-white');
+                liveBtn.classList.remove('bg-primary', 'text-white', 'hover:bg-red-600');
+            } else {
+                screenshotView.classList.add('hidden');
+                liveView.classList.remove('hidden');
+
+                // Toggle button styles
+                liveBtn.classList.add('bg-primary', 'text-white', 'hover:bg-red-600');
+                liveBtn.classList.remove('bg-primary/20', 'text-primary');
+                screenshotBtn.classList.add('bg-primary/20', 'text-primary', 'hover:bg-primary', 'hover:text-white');
+                screenshotBtn.classList.remove('bg-primary', 'text-white', 'hover:bg-red-600');
+                
+                // Load the live demo if not already loaded (Using a placeholder external link)
+                if (liveFrame.src === '') {
+                    iframeLoader.classList.remove('hidden');
+                    liveFrame.classList.add('hidden');
+                    // Replace this with your actual live demo link if available
+                    liveFrame.src = 'https://www.w3schools.com/'; 
+                    updateConnectionStatus('loading');
+                }
+            }
+        }
+
+        // Handle iframe load
+        function handleIframeLoad() {
+            const iframeLoader = document.getElementById('iframeLoader');
+            const liveFrame = document.getElementById('liveFrame');
+            iframeLoader.classList.add('hidden');
+            liveFrame.classList.remove('hidden');
+            updateConnectionStatus('connected');
+        }
+
+        // Handle iframe error
+        function handleIframeError() {
+            updateConnectionStatus('error');
+            console.error('Failed to load project iframe.');
+        }
+
+        // Update connection status display
+        function updateConnectionStatus(status) {
+            const statusEl = document.getElementById('connectionStatus');
+            if (status === 'connected') {
+                statusEl.textContent = 'Connected';
+                statusEl.className = 'px-2 py-1 bg-green-500 text-white text-xs rounded';
+            } else if (status === 'error') {
+                statusEl.textContent = 'Connection Error';
+                statusEl.className = 'px-2 py-1 bg-red-500 text-white text-xs rounded';
+            } else if (status === 'loading') {
+                statusEl.textContent = 'Loading...';
+                statusEl.className = 'px-2 py-1 bg-yellow-500 text-white text-xs rounded';
+            } else {
+                 statusEl.textContent = 'Idle';
+                statusEl.className = 'px-2 py-1 bg-gray-500 text-white text-xs rounded';
+            }
+        }
+
+        // Toggle fullscreen
+        function toggleFullscreen() {
+            const liveFrame = document.getElementById('liveFrame');
+            if (liveFrame.requestFullscreen) {
+                liveFrame.requestFullscreen();
+            } else if (liveFrame.webkitRequestFullscreen) {
+                liveFrame.webkitRequestFullscreen();
+            } else if (liveFrame.msRequestFullscreen) {
+                liveFrame.msRequestFullscreen();
+            }
+        }
+        
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        // Scroll to bottom function
+        function scrollToBottom() {
+            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+        }
+
+
+        // ------------------ MAIN INITIALIZATION LOGIC (Executes when DOM is ready) ------------------
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize EmailJS (Error 2 Fix: Ensure emailjs is loaded before calling init)
+            if (typeof emailjs !== 'undefined') {
+                emailjs.init('YOUR_PUBLIC_KEY_HERE'); 
+            } else {
+                console.warn("EmailJS library not found. Contact form submission will not work.");
+            }
+
+            const yearEl = document.getElementById('currentYear');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+            // ------------------ DARK/LIGHT MODE TOGGLE ------------------
+            const toggleBtn = document.getElementById('themeToggle');
+            const bodyEl = document.body;
+            
+            // Function to apply the saved theme
+            const applyTheme = (theme) => {
+                const isLight = theme === 'light';
+                bodyEl.classList.toggle('light-mode', isLight);
+                toggleBtn.textContent = isLight ? '🌞' : '🌙';
+            };
+
+            // 1. Check for saved theme preference or default to dark mode
+            const savedTheme = localStorage.getItem('theme');
+            applyTheme(savedTheme || 'dark'); // Apply saved theme or default
+
+            // 2. Theme toggle event listener
+            toggleBtn.addEventListener('click', () => {
+                const isCurrentlyLight = bodyEl.classList.contains('light-mode');
+                const newTheme = isCurrentlyLight ? 'dark' : 'light';
+                
+                applyTheme(newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                // Optional: Force repaint for immediate style application
+                bodyEl.style.display = 'none';
+                bodyEl.offsetHeight; // Trigger reflow
+                bodyEl.style.display = '';
+            });
+
+
+            // ------------------ OTHER UTILITY LOGIC ------------------
+
+            // Contact form handling (EmailJS implementation remains the same)
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                const formMessage = document.getElementById('formMessage');
+                
+                formMessage.textContent = 'Sending message...';
+                formMessage.style.color = '#888';
+                
+                if (typeof emailjs === 'undefined') {
+                    formMessage.textContent = 'Error: Email service not initialized.';
+                    formMessage.style.color = '#ef4444';
+                    console.error("EmailJS is not initialized. Cannot send message.");
+                    return;
+                }
+
+                // Note: Update SERVICE_ID and TEMPLATE_ID for this to actually send
+                emailjs.send('YOUR_SERVICE_ID_HERE', 'YOUR_TEMPLATE_ID_HERE', {
+                    from_name: name,
+                    from_email: email,
+                    message: message,
+                    to_email: 'yugendiranyugi46@gmail.com'
+                }).then(function(response) {
+                    formMessage.textContent = 'Message sent successfully! Thank you for reaching out.';
+                    formMessage.style.color = '#ff004f';
+                    document.getElementById('contactForm').reset();
+                    setTimeout(() => { formMessage.textContent = ''; }, 4000);
+                }, function(error) {
+                    formMessage.textContent = 'Failed to send message. Please check console for EmailJS error.';
+                    formMessage.style.color = '#ef4444';
+                    console.error('EmailJS Error:', error);
+                });
+            });
+
+            // Active nav link on scroll
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const setActiveLink = () => {
+                let current = '';
+                sections.forEach(sec => {
+                    const top = window.scrollY;
+                    if (top >= sec.offsetTop - 120) current = sec.id;
+                });
+                navLinks.forEach(link => {
+                    link.classList.toggle('active-link', link.getAttribute('href').substring(1) === current);
+                });
+            };
+            window.addEventListener('scroll', setActiveLink);
+
+            // Skill bar animation using Intersection Observer
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                            bar.style.width = bar.dataset.skill + '%';
+                        });
+                        observer.unobserve(entry.target); // Stop observing once animated
+                    }
+                });
+            }, { threshold: 0.3 });
+            document.querySelectorAll('#skills').forEach(sec => observer.observe(sec));
+
+
+            // Scroll navigation buttons visibility
+            const scrollButtons = document.getElementById('scrollButtons');
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            const scrollBottomBtn = document.getElementById('scrollBottomBtn');
+
+            function updateScrollButtonsVisibility() {
+                const scrollPosition = window.scrollY;
+                const windowHeight = window.innerHeight;
+                const documentHeight = document.documentElement.scrollHeight;
+
+                if (scrollPosition > 300) {
+                    scrollButtons.style.opacity = '1';
+                } else {
+                    scrollButtons.style.opacity = '0';
+                }
+
+                const nearBottom = scrollPosition + windowHeight >= documentHeight - 100;
+                scrollBottomBtn.style.opacity = nearBottom ? '0.3' : '1';
+                scrollBottomBtn.style.pointerEvents = nearBottom ? 'none' : 'auto';
+
+                const nearTop = scrollPosition < 100;
+                scrollTopBtn.style.opacity = nearTop ? '0.3' : '1';
+                scrollTopBtn.style.pointerEvents = nearTop ? 'none' : 'auto';
+            }
+            window.addEventListener('scroll', updateScrollButtonsVisibility);
+            window.addEventListener('load', updateScrollButtonsVisibility); // Initial check
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenuBtn.innerHTML = mobileMenu.classList.contains('hidden') ? '&#9776;' : '&times;';
+            });
+
+            // Close mobile menu when clicking a link
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.innerHTML = '&#9776;';
+                });
+            });
+
+            // Close mobile menu on window resize
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 768) {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.innerHTML = '&#9776;';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
